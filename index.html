@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
 <title>Life Trail | Regiane</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#100e17">
@@ -51,7 +51,7 @@ button.link{display:block;margin:14px auto 0;background:none;border:0;color:var(
 .card.comfundo>*{position:relative}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
-</head>
+<style id="regra-tela-fixa">html{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}html,body{overflow-x:clip;overscroll-behavior-x:none}</style></head>
 <body>
 <div class="aurora"><i></i><i></i><i></i></div>
 <main class="card " id="card" style="">
@@ -715,7 +715,7 @@ async function montarExtensao(chave, demo=false) {
 }
 
 const abrirApp=async kraw=>{const K=await crypto.subtle.importKey('raw',kraw,'AES-GCM',false,['decrypt']);const h=td.decode(await dec(K,u8(D.ivp),u8(D.data)));if(document.readyState!=='complete')await new Promise(r=>addEventListener('load',r,{once:true}));await new Promise(r=>setTimeout(r,0));abrir(h);montarExtensao(kraw).catch(console.error)};
-const abrir=h=>{document.open();document.write(h);document.close()};
+const abrir=h=>{h=telaFixa(h);document.open();document.write(h);document.close()};function telaFixa(h){try{h=String(h).replace(/<meta([^>]*name=["']viewport["'][^>]*content=["'])([^"']*)(["'])/i,function(m,a,c,b){return a+(/maximum-scale/i.test(c)?c:c+',maximum-scale=1')+b});if(h.indexOf('regra-tela-fixa')<0)h=h.replace(/<\/head>/i,'<style id="regra-tela-fixa">html{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}html,body{overflow-x:clip;overscroll-behavior-x:none}</style></head>');return h}catch(e){return h}}
 const show=id=>{['v-login','v-code','v-new'].forEach(x=>{$(x).hidden=x!==id});$('m').textContent='';const f=$(id).querySelector('input:not([hidden])');if(f&&!/iPhone|iPad/.test(navigator.userAgent))f.focus()};
 const vault=()=>{try{return JSON.parse(localStorage.getItem(VK))}catch(e){return null}};
 const erro=t=>{$('m').textContent=t;const c=$('card');c.classList.remove('erro');void c.offsetWidth;c.classList.add('erro')};
